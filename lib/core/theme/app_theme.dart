@@ -11,6 +11,7 @@ abstract class AppTheme {
       selectedItemColor: AppColors.lightPrimary,
       unselectedItemColor: Color(0xffB9B9B9),
     ),
+    unselectedWidgetColor:  Color(0xffB9B9B9),
     appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
     scaffoldBackgroundColor: AppColors.lightBg,
     primaryColor: AppColors.lightPrimary,
@@ -38,11 +39,7 @@ abstract class AppTheme {
       style: ElevatedButton.styleFrom(
         foregroundColor: Colors.white,
         elevation: 0,
-        textStyle: TextStyle(
-          fontSize: 20,
-          color: Colors.white,
-          fontWeight: FontWeight.w500,
-        ),
+
         backgroundColor: AppColors.lightPrimary,
         padding: EdgeInsets.all(10.h),
         shape: RoundedRectangleBorder(
@@ -83,6 +80,8 @@ abstract class AppTheme {
       selectedItemColor: AppColors.lightPrimary,
       unselectedItemColor: Color(0xffB9B9B9),
     ),
+    unselectedWidgetColor:  Color(0xffF4F7FF),
+
     appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
     secondaryHeaderColor: Colors.white,
     scaffoldBackgroundColor: AppColors.darkBg,
@@ -97,7 +96,7 @@ abstract class AppTheme {
         fontWeight: FontWeight.w400,
       ),
       titleLarge: TextStyle(
-        color: AppColors.darkTextSec,
+        color: AppColors.darkText,
         fontSize: 20.sp,
         fontWeight: FontWeight.w600,
       ),

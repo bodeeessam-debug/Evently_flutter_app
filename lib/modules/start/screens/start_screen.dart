@@ -2,6 +2,7 @@ import 'package:evently_project/core/app_provider/app_provider.dart';
 import 'package:evently_project/core/theme/app_colors.dart';
 import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:evently_project/modules/start/widgets/selected_widget.dart';
+import 'package:evently_project/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -110,19 +111,16 @@ class StartScreen extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   Navigator.pushReplacement(context, MaterialPageRoute(builder:(context) {
-                    return LoginScreen();
+                    return OnboardingScreen();
                   },));
                 },
                 child: Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Text(
-                      "Lets's start",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  child: Text(
+                    "Lets's start",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
