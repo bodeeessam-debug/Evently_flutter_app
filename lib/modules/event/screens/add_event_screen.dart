@@ -1,3 +1,4 @@
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:evently_project/modules/event/model/event_model.dart';
 import 'package:evently_project/modules/event/provider/event_provider.dart';
 import 'package:evently_project/modules/event/services/event_service.dart';
@@ -19,11 +20,12 @@ class AddEventScreen extends StatefulWidget {
 class _AddEventScreenState extends State<AddEventScreen> {
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     var theme = Theme.of(context);
     return ChangeNotifierProvider(
       create: (context) => EventProvider(),
       child: Scaffold(
-        appBar: AppBar(title: Text("Add Event"), centerTitle: true),
+        appBar: AppBar(title: Text(localizations.addEventScreenTitle), centerTitle: true),
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: SingleChildScrollView(
@@ -78,7 +80,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                                   ),
                                   SizedBox(width: 8.w),
                                   Text(
-                                    e.name,
+                                    e.localizedName(localizations),
                                     style: TextStyle(
                                       color: index == provider.tabIndex
                                           ? theme.primaryColorDark
@@ -94,7 +96,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      "Title",
+                      localizations.eventTitleLabel,
                       style: theme.textTheme.titleLarge!.copyWith(
                         fontSize: 16.sp,
                       ),
@@ -103,11 +105,11 @@ class _AddEventScreenState extends State<AddEventScreen> {
 
                     TextFormField(
                       controller: provider.titleController,
-                      decoration: InputDecoration(hintText: "Event Title"),
+                      decoration: InputDecoration(hintText: localizations.eventTitleHint),
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      "Description",
+                      localizations.eventDescriptionLabel,
                       style: theme.textTheme.titleLarge!.copyWith(
                         fontSize: 16.sp,
                       ),
@@ -122,7 +124,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         maxLines: null,
                         expands: true,
                         textAlignVertical: TextAlignVertical.top,
-                        decoration: InputDecoration(hintText: "Event Title"),
+                        decoration: InputDecoration(hintText: localizations.eventDescriptionHint),
                       ),
                     ),
                     SizedBox(height: 16.h),
@@ -131,7 +133,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         Icon(Icons.date_range, color: theme.primaryColor),
                         SizedBox(width: 8.w),
                         Text(
-                          "Event date",
+                          localizations.eventDateLabel,
                           style: theme.textTheme.titleLarge!.copyWith(
                             fontSize: 16.sp,
                           ),
@@ -143,9 +145,9 @@ class _AddEventScreenState extends State<AddEventScreen> {
                           },
                           child: Text(
                             provider.selectedDate == null
-                                ? "Choose date"
-                                : DateFormat("dd / MM / yyyy")
-                                      .format(provider.selectedDate!),
+                                ? localizations.chooseEventDate
+                                : DateFormat("dd / MM / yyyy", Localizations.localeOf(context).toString())
+                                .format(provider.selectedDate!),
                             style: theme.textTheme.titleMedium!.copyWith(
                               fontSize: 16.sp,
                               decoration: TextDecoration.underline,
@@ -163,7 +165,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         Icon(Icons.timer, color: theme.primaryColor),
                         SizedBox(width: 8.w),
                         Text(
-                          "Event time",
+                          localizations.eventTimeLabel,
                           style: theme.textTheme.titleLarge!.copyWith(
                             fontSize: 16.sp,
                           ),
@@ -175,7 +177,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                           },
                           child: Text(
                             provider.selectedTime == null
-                                ? "Choose time"
+                                ? localizations.chooseEventTime
                                 : provider.selectedTime!.format(context),
                             style: theme.textTheme.titleMedium!.copyWith(
                               fontSize: 16.sp,
@@ -190,13 +192,13 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     ElevatedButton(
                       onPressed: !provider.isLoading
                           ? () {
-                              provider.addEvent(context);
-                            }
+                        provider.addEvent(context);
+                      }
                           : null,
                       child: Center(
                         child: provider.isLoading
                             ? CircularProgressIndicator()
-                            : Text("Add event"),
+                            : Text(localizations.addEventButton),
                       ),
                     ),
                   ],

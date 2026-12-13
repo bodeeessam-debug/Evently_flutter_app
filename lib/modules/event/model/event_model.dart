@@ -44,9 +44,9 @@ class EventModel {
       userId: json["userId"],
       id: json["id"],
       userFav:
-          json["userFav"].map<String>((e) {
-            return e.toString();
-          }).toList(),
+      json["userFav"].map<String>((e) {
+        return e.toString();
+      }).toList(),
     );
   }
 }

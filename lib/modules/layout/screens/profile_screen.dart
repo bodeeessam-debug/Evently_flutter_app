@@ -1,3 +1,4 @@
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:evently_project/core/app_provider/app_provider.dart';
 import 'package:evently_project/modules/auth/screens/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -10,6 +11,7 @@ class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     var provider = Provider.of<AppProvider>(context);
     var user = FirebaseAuth.instance.currentUser!;
     var theme = Theme.of(context);
@@ -34,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      "Dark Mode",
+                      localizations.darkModeLabel,
                       style: theme.textTheme.titleLarge!.copyWith(
                         fontSize: 16.sp,
                       ),
@@ -68,6 +70,8 @@ class ProfileScreen extends StatelessWidget {
                   showDragHandle: true,
                   context: context,
                   builder: (context) {
+                    final localizations = AppLocalizations.of(context)!;
+                    final provider = context.watch<AppProvider>();
                     return Container(
                       height: 150.h,
                       padding: EdgeInsets.all(16),
@@ -78,11 +82,11 @@ class ProfileScreen extends StatelessWidget {
                               provider.changeLanguage("en");
                             }
                             ,child: Row(
-                              children: [
-                                Expanded(child: Text("English")),
-                                if(provider.langCode=="en")Icon(Icons.check, color: theme.primaryColor),
-                              ],
-                            ),
+                            children: [
+                              Expanded(child: Text(localizations.english)),
+                              if(provider.langCode=="en")Icon(Icons.check, color: theme.primaryColor),
+                            ],
+                          ),
                           ),
                           SizedBox(height: 16.h,),
                           InkWell(
@@ -90,11 +94,11 @@ class ProfileScreen extends StatelessWidget {
                               provider.changeLanguage("ar");
                             }
                             ,child: Row(
-                              children: [
-                                Expanded(child: Text("Arabic")),
-                                if(provider.langCode=="ar")  Icon(Icons.check, color: theme.primaryColor),
-                              ],
-                            ),
+                            children: [
+                              Expanded(child: Text(localizations.arabic)),
+                              if(provider.langCode=="ar")  Icon(Icons.check, color: theme.primaryColor),
+                            ],
+                          ),
                           ),
                         ],
                       ),
@@ -112,7 +116,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        "Language",
+                        localizations.language,
                         style: theme.textTheme.titleLarge!.copyWith(
                           fontSize: 16.sp,
                         ),
@@ -144,7 +148,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        "Logout",
+                        localizations.logoutButton,
                         style: theme.textTheme.titleLarge!.copyWith(
                           fontSize: 16.sp,
                         ),

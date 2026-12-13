@@ -283,6 +283,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **' Signup'**
   String get signupAction;
+
+  /// No description provided for @homeWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back ✨'**
+  String get homeWelcomeBack;
+
+  /// No description provided for @eventCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get eventCategoryAll;
+
+  /// No description provided for @eventCategorySport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get eventCategorySport;
+
+  /// No description provided for @eventCategoryBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get eventCategoryBirthday;
+
+  /// No description provided for @eventCategoryMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get eventCategoryMeeting;
+
+  /// No description provided for @eventCategoryBookClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Club'**
+  String get eventCategoryBookClub;
+
+  /// No description provided for @eventCategoryExhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get eventCategoryExhibition;
+
+  /// No description provided for @homeNavigationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeNavigationLabel;
+
+  /// No description provided for @favoritesNavigationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesNavigationLabel;
+
+  /// No description provided for @profileNavigationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileNavigationLabel;
+
+  /// No description provided for @addEventScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get addEventScreenTitle;
+
+  /// No description provided for @editEventScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get editEventScreenTitle;
+
+  /// No description provided for @eventDetailsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event details'**
+  String get eventDetailsScreenTitle;
+
+  /// No description provided for @eventTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get eventTitleLabel;
+
+  /// No description provided for @eventTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event title'**
+  String get eventTitleHint;
+
+  /// No description provided for @eventDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get eventDescriptionLabel;
+
+  /// No description provided for @eventDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event description'**
+  String get eventDescriptionHint;
+
+  /// No description provided for @eventDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event date'**
+  String get eventDateLabel;
+
+  /// No description provided for @eventTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event time'**
+  String get eventTimeLabel;
+
+  /// No description provided for @chooseEventDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get chooseEventDate;
+
+  /// No description provided for @chooseEventTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get chooseEventTime;
+
+  /// No description provided for @addEventButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add event'**
+  String get addEventButton;
+
+  /// No description provided for @updateEventButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update event'**
+  String get updateEventButton;
+
+  /// No description provided for @editEventTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get editEventTooltip;
+
+  /// No description provided for @deleteEventTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete event'**
+  String get deleteEventTooltip;
+
+  /// No description provided for @chooseEventDateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a date and time'**
+  String get chooseEventDateAndTime;
+
+  /// No description provided for @eventAddedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event added successfully'**
+  String get eventAddedSuccessfully;
+
+  /// No description provided for @eventUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event updated successfully'**
+  String get eventUpdatedSuccessfully;
+
+  /// No description provided for @eventDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event deleted successfully'**
+  String get eventDeletedSuccessfully;
+
+  /// No description provided for @eventAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the event'**
+  String get eventAddFailed;
+
+  /// No description provided for @eventUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the event'**
+  String get eventUpdateFailed;
+
+  /// No description provided for @eventDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the event'**
+  String get eventDeleteFailed;
+
+  /// No description provided for @eventListLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load events'**
+  String get eventListLoadFailed;
+
+  /// No description provided for @favoritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load favorites'**
+  String get favoritesLoadFailed;
+
+  /// No description provided for @darkModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get darkModeLabel;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logoutButton;
+
+  /// No description provided for @startButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start'**
+  String get startButton;
+
+  /// No description provided for @onboardingSkipButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkipButton;
+
+  /// No description provided for @onboardingNextButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNextButton;
+
+  /// No description provided for @onboardingGetStartedButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStartedButton;
+
+  /// No description provided for @onboardingDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Events That Inspire You'**
+  String get onboardingDiscoverTitle;
+
+  /// No description provided for @onboardingDiscoverDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.'**
+  String get onboardingDiscoverDescription;
+
+  /// No description provided for @onboardingPlanningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Effortless Event Planning'**
+  String get onboardingPlanningTitle;
+
+  /// No description provided for @onboardingPlanningDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we’ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.'**
+  String get onboardingPlanningDescription;
+
+  /// No description provided for @onboardingSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with Friends & Share Moments'**
+  String get onboardingSharingTitle;
+
+  /// No description provided for @onboardingSharingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.'**
+  String get onboardingSharingDescription;
+
+  /// No description provided for @onboardingSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save onboarding progress'**
+  String get onboardingSaveFailed;
+
+  /// No description provided for @continueWithGoogleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogleButton;
+
+  /// No description provided for @authOrSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'Or'**
+  String get authOrSeparator;
+
+  /// No description provided for @resetPasswordScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get resetPasswordScreenTitle;
+
+  /// No description provided for @resetPasswordButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordButton;
+
+  /// No description provided for @passwordResetEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email'**
+  String get passwordResetEmailSent;
 }
 
 class _AppLocalizationsDelegate

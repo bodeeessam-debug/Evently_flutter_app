@@ -1,3 +1,5 @@
+import 'package:evently_project/modules/event/screens/event_detail_screen.dart';
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:evently_project/core/constant/app_category.dart';
 import 'package:evently_project/modules/event/model/event_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,6 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     var theme = Theme.of(context);
     var provider = Provider.of<AppProvider>(context);
     var user = FirebaseAuth.instance.currentUser!;
@@ -35,12 +38,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Welcome Back ✨"),
+                      Text(localizations.homeWelcomeBack),
                       Text(
                         "${user.displayName}",
                         style: theme.textTheme.bodyLarge!.copyWith(
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
+                          color: theme.secondaryHeaderColor,
                         ),
                       ),
                     ],
@@ -111,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           SizedBox(width: 8.w),
                           Text(
-                            "All",
+                            localizations.eventCategoryAll,
                             style: TextStyle(
                               color: tabIndex == 0
                                   ? theme.primaryColorDark
@@ -146,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              e.name,
+                              e.localizedName(localizations),
                               style: TextStyle(
                                 color: index == tabIndex
                                     ? theme.primaryColorDark
@@ -170,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (context, snapshot) {
                     debugPrint(
                       'tab=$tabIndex state=${snapshot.connectionState} '
-                      'hasData=${snapshot.hasData} count=${snapshot.data?.length}',
+                          'hasData=${snapshot.hasData} count=${snapshot.data?.length}',
                     );
                     if (snapshot.hasData) {
                       var events = snapshot.data ?? [];
@@ -185,10 +189,21 @@ class _HomeScreenState extends State<HomeScreen> {
                               // var event = EventModel.fromJson(
                               //   events[index].data(),
                               // );
-                              return EventWidget(
-                                update: update,
-                                theme: theme,
-                                event: events[index],
+                              final event = events[index];
+                              return InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => EventDetailsScreen(event: event),
+                                    ),
+                                  );
+                                },
+                                child: EventWidget(
+                                  update: update,
+                                  theme: theme,
+                                  event: event,
+                                ),
                               );
                             },
                             separatorBuilder: (context, index) {
@@ -199,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       );
                     } else if (snapshot.hasError) {
-                      return Center(child: Text(snapshot.error.toString()));
+                      return Center(child: Text(localizations.eventListLoadFailed));
                     } else {
                       return Center(child: CircularProgressIndicator());
                     }

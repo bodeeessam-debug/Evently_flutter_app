@@ -104,4 +104,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signupAction => ' Signup';
+
+  @override
+  String get homeWelcomeBack => 'Welcome back ✨';
+
+  @override
+  String get eventCategoryAll => 'All';
+
+  @override
+  String get eventCategorySport => 'Sport';
+
+  @override
+  String get eventCategoryBirthday => 'Birthday';
+
+  @override
+  String get eventCategoryMeeting => 'Meeting';
+
+  @override
+  String get eventCategoryBookClub => 'Book Club';
+
+  @override
+  String get eventCategoryExhibition => 'Exhibition';
+
+  @override
+  String get homeNavigationLabel => 'Home';
+
+  @override
+  String get favoritesNavigationLabel => 'Favorites';
+
+  @override
+  String get profileNavigationLabel => 'Profile';
+
+  @override
+  String get addEventScreenTitle => 'Add Event';
+
+  @override
+  String get editEventScreenTitle => 'Edit event';
+
+  @override
+  String get eventDetailsScreenTitle => 'Event details';
+
+  @override
+  String get eventTitleLabel => 'Title';
+
+  @override
+  String get eventTitleHint => 'Event title';
+
+  @override
+  String get eventDescriptionLabel => 'Description';
+
+  @override
+  String get eventDescriptionHint => 'Event description';
+
+  @override
+  String get eventDateLabel => 'Event date';
+
+  @override
+  String get eventTimeLabel => 'Event time';
+
+  @override
+  String get chooseEventDate => 'Choose date';
+
+  @override
+  String get chooseEventTime => 'Choose time';
+
+  @override
+  String get addEventButton => 'Add event';
+
+  @override
+  String get updateEventButton => 'Update event';
+
+  @override
+  String get editEventTooltip => 'Edit event';
+
+  @override
+  String get deleteEventTooltip => 'Delete event';
+
+  @override
+  String get chooseEventDateAndTime => 'Please choose a date and time';
+
+  @override
+  String get eventAddedSuccessfully => 'Event added successfully';
+
+  @override
+  String get eventUpdatedSuccessfully => 'Event updated successfully';
+
+  @override
+  String get eventDeletedSuccessfully => 'Event deleted successfully';
+
+  @override
+  String get eventAddFailed => 'Could not add the event';
+
+  @override
+  String get eventUpdateFailed => 'Could not update the event';
+
+  @override
+  String get eventDeleteFailed => 'Could not delete the event';
+
+  @override
+  String get eventListLoadFailed => 'Could not load events';
+
+  @override
+  String get favoritesLoadFailed => 'Could not load favorites';
+
+  @override
+  String get darkModeLabel => 'Dark Mode';
+
+  @override
+  String get logoutButton => 'Log out';
+
+  @override
+  String get startButton => 'Let\'s start';
+
+  @override
+  String get onboardingSkipButton => 'Skip';
+
+  @override
+  String get onboardingNextButton => 'Next';
+
+  @override
+  String get onboardingGetStartedButton => 'Get started';
+
+  @override
+  String get onboardingDiscoverTitle => 'Find Events That Inspire You';
+
+  @override
+  String get onboardingDiscoverDescription =>
+      'Dive into a world of events crafted to fit your unique interests. Whether you\'re into live music, art workshops, professional networking, or simply discovering new experiences, we have something for everyone. Our curated recommendations will help you explore, connect, and make the most of every opportunity around you.';
+
+  @override
+  String get onboardingPlanningTitle => 'Effortless Event Planning';
+
+  @override
+  String get onboardingPlanningDescription =>
+      'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders and coordinating details, we’ve got you covered. Plan with ease and focus on what matters – creating an unforgettable experience for you and your guests.';
+
+  @override
+  String get onboardingSharingTitle => 'Connect with Friends & Share Moments';
+
+  @override
+  String get onboardingSharingDescription =>
+      'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together. Capture and share the excitement with your network, so you can relive the highlights and cherish the memories.';
+
+  @override
+  String get onboardingSaveFailed => 'Could not save onboarding progress';
+
+  @override
+  String get continueWithGoogleButton => 'Continue with Google';
+
+  @override
+  String get authOrSeparator => 'Or';
+
+  @override
+  String get resetPasswordScreenTitle => 'Forgot password';
+
+  @override
+  String get resetPasswordButton => 'Reset password';
+
+  @override
+  String get passwordResetEmailSent => 'Please check your email';
 }

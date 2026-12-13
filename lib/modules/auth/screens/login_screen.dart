@@ -106,16 +106,24 @@ class LoginScreen extends StatelessWidget {
                         alignment: AlignmentDirectional.centerEnd,
                         child: InkWell(
                           onTap: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) {
-                              return ResetPassword(provider: AuthProvider(),);
-                            },));
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return ResetPassword(
+                                    provider: AuthProvider(),
+                                  );
+                                },
+                              ),
+                            );
                           },
                           child: Text(
                             localizations.forgetPassword,
                             style: theme.textTheme.titleMedium!.copyWith(
                               fontSize: 14.sp,
                               decoration: TextDecoration.underline,
-                              decorationColor: theme.textTheme.titleMedium!.color,
+                              decorationColor:
+                                  theme.textTheme.titleMedium!.color,
                             ),
                           ),
                         ),
@@ -136,19 +144,16 @@ class LoginScreen extends StatelessWidget {
                                 }
                               },
                         child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: provider.isLoading
-                                ? CircularProgressIndicator()
-                                : Text(
-                                    localizations.loginButton,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                          child: provider.isLoading
+                              ? CircularProgressIndicator()
+                              : Text(
+                                  localizations.loginButton,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20.sp,
+                                    fontWeight: FontWeight.w500,
                                   ),
-                          ),
+                                ),
                         ),
                       ),
                       SizedBox(height: 48.h),
@@ -183,6 +188,63 @@ class LoginScreen extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                      SizedBox(height: 32.h),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Divider(
+                              thickness: 1,
+                              color: theme.dividerColor,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Text(
+                              'Or',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: theme.primaryColorLight,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Divider(
+                              thickness: 1,
+                              color: theme.dividerColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 24.h),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                              theme.bottomNavigationBarTheme.backgroundColor,
+
+                          side: BorderSide(color: theme.dividerColor),
+                        ),
+                        onPressed: provider.isLoading
+                            ? null
+                            : () {
+                                provider.signInWithGoogle(context: context);
+                              },
+                        child: provider.isLoading
+                            ? Center(child: CircularProgressIndicator())
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/icons/google_icn.png",
+                                    width: 24.w,
+                                    height: 24.h,
+                                  ),
+                                  SizedBox(width: 16.w),
+                                  Text(
+                                    "Login with Google",
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                ],
+                              ),
                       ),
                     ],
                   ),

@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../modules/auth/screens/login_screen.dart';
+import '../constant/app_keys.dart';
+import '../service/shared_preferences_service.dart';
+
 class OnboardingProvider extends ChangeNotifier {
   int currentIndex = 0;
   PageController pageController = PageController();
@@ -29,10 +33,21 @@ class OnboardingProvider extends ChangeNotifier {
       );
     }
   }
-  Future<void> markOnboardingAsSeen()async{
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    // await prefs.setBool("hasSeenOnboarding", true);
+
+  Future<void> markOnboardingAsSeen() async {
+    final saved = await SharedPreferencesService.instance.set(
+      key: AppKeys.hasSeenOnboarding,
+      value: true,
+    );
 
   }
 
+  Future<void> finishOnboarding(BuildContext context) async {
+    await markOnboardingAsSeen();
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => LoginScreen()),
+    );
+  }
 }

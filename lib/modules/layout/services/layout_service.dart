@@ -44,18 +44,19 @@ class LayoutService {
     }
     await db.collection("event").doc(event.id).update(event.toMap());
   }
+
   Future<List<EventModel>> getFavEvents() async {
     List<EventModel> events = [];
     var db = FirebaseFirestore.instance;
     var user = FirebaseAuth.instance.currentUser!.uid;
     var result = await db
-          .collection("event").where("userFav",arrayContains: user)
-          .get(); //->> nategt al est3lam kolha.
+        .collection("event")
+        .where("userFav", arrayContains: user)
+        .get();
 
     for (var doc in result.docs) {
       events.add(EventModel.fromJson(doc.data()));
     }
     return events;
   }
-
 }

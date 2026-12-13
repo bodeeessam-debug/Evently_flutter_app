@@ -19,7 +19,7 @@ class ResetPassword extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           foregroundColor:theme.secondaryHeaderColor ,
-          title: Text("Forget Password",),
+          title: Text(localizations.resetPasswordScreenTitle,),
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
@@ -74,7 +74,7 @@ class ResetPassword extends StatelessWidget {
                       child: Center(
                           child: provider.isLoading
                               ? CircularProgressIndicator()
-                              : Text("Reset Password",style: TextStyle(color: Colors.white),)))
+                              : Text(localizations.resetPasswordButton,style: TextStyle(color: Colors.white),)))
                 ],
               );
             },

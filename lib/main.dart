@@ -7,15 +7,32 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_provider/app_provider.dart';
+import 'core/service/shared_preferences_service.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 void main() async {
-  //Prepare flutter's messaging channels before calling the firebase plugin.
+  // Get Flutter ready so plugins like Firebase can talk to Android or iOS
+  // before we open the app.
   WidgetsFlutterBinding.ensureInitialized();
-  //Wait for the firebase to finish initializing before starting the UI.
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Load saved settings before the app starts.
+  await SharedPreferencesService.instance.init();
+
+  // Start Firebase with the right settings for this device.
+  // Wait until Firebase is ready before moving on.
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  // Get Google Sign-In ready for when the user taps the Google button.
+  await GoogleSignIn.instance.initialize();
+
+  // Wait until the real screen size is available so ScreenUtil can
+  // adjust sizes like .w, .h, and .sp for this screen.
   await ScreenUtil.ensureScreenSize();
+
+  // Show the app after everything is ready.
   runApp(MyApp());
 }
 
@@ -35,6 +52,7 @@ class MyApp extends StatelessWidget {
           builder: (context, child) {
             var provider = Provider.of<AppProvider>(context);
             return MaterialApp(
+              debugShowCheckedModeBanner: false,
               localizationsDelegates: [
                 AppLocalizations.delegate, // Add this line
                 ...GlobalMaterialLocalizations.delegates,

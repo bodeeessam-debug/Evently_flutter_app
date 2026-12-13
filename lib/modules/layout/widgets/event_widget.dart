@@ -40,19 +40,22 @@ class EventWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
-            margin: EdgeInsets.only(left: 8, top: 8),
+            margin: EdgeInsetsDirectional.only(start: 8, top: 8),
             padding: EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16.r),
               color: theme.scaffoldBackgroundColor,
             ),
             child: Text(
-              DateFormat("dd / MMM").format(DateTime.parse(event.date)),
+              DateFormat(
+                "dd / MMM",
+                Localizations.localeOf(context).toString(),
+              ).format(DateTime.parse(event.date)),
               style: theme.textTheme.titleMedium,
             ),
           ),
           Container(
-            margin: EdgeInsets.only(left: 8, bottom: 8),
+            margin: EdgeInsetsDirectional.only(start: 8, bottom: 8),
             padding: EdgeInsets.all(8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16.r),
@@ -69,9 +72,9 @@ class EventWidget extends StatelessWidget {
                   ),
                 ),
                 Text(event.userFav.length.toString()),
-                SizedBox(width: 4.w,),
+                SizedBox(width: 4.w),
                 InkWell(
-                  onTap: () async{
+                  onTap: () async {
                     await LayoutService().toggleFav(event);
                     update(() {});
                   },

@@ -1,3 +1,4 @@
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +11,7 @@ class FavScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     var theme = Theme.of(context);
     return SafeArea(
       child: Padding(
@@ -48,7 +50,7 @@ class FavScreen extends StatelessWidget {
                         ),
                       );
                     } else if (snapshot.hasError) {
-                      return Center(child: Text(snapshot.error.toString()));
+                      return Center(child: Text(localizations.favoritesLoadFailed));
                     } else {
                       return Center(child: CircularProgressIndicator());
                     }

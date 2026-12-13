@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 abstract class AppTheme {
   static ThemeData light = ThemeData(
     secondaryHeaderColor: Colors.black,
+    shadowColor: Colors.black,
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: Colors.white,
       elevation: 0,
@@ -41,7 +42,7 @@ abstract class AppTheme {
         elevation: 0,
 
         backgroundColor: AppColors.lightPrimary,
-        padding: EdgeInsets.all(10.h),
+        padding: EdgeInsets.all(8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
         ),
@@ -83,6 +84,7 @@ abstract class AppTheme {
     unselectedWidgetColor:  Color(0xffF4F7FF),
 
     appBarTheme: AppBarTheme(backgroundColor: Colors.transparent),
+    shadowColor: AppColors.darkPrimary,
     secondaryHeaderColor: Colors.white,
     scaffoldBackgroundColor: AppColors.darkBg,
     primaryColor: AppColors.darkPrimary,
@@ -107,7 +109,9 @@ abstract class AppTheme {
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
+
       style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.all(8),
         backgroundColor: AppColors.darkPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(16.r),

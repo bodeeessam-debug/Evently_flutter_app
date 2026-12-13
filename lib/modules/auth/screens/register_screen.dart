@@ -198,19 +198,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             );
                           }
                         },
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Center(
-                            child: provider.isLoading ?CircularProgressIndicator():
-                                 Text(
-                                    localizations.signUp,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                        child: Center(
+                          child: provider.isLoading ?CircularProgressIndicator():
+                               Text(
+                                  localizations.signUp,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20.sp,
+                                    fontWeight: FontWeight.w500,
                                   ),
-                          ),
+                                ),
                         ),
                       ),
                       SizedBox(height: 24.h),
@@ -246,6 +243,63 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      SizedBox(height: 32.h),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Divider(
+                              thickness: 1,
+                              color: theme.dividerColor,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Text(
+                              'Or',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: theme.primaryColorLight,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Divider(
+                              thickness: 1,
+                              color: theme.dividerColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 24.h),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                          theme.bottomNavigationBarTheme.backgroundColor,
+
+                          side: BorderSide(color: theme.dividerColor),
+                        ),
+                        onPressed: provider.isLoading
+                            ? null
+                            : () {
+                          provider.signInWithGoogle(context: context);
+                        },
+                        child: provider.isLoading
+                            ? Center(child: CircularProgressIndicator())
+                            : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              "assets/icons/google_icn.png",
+                              width: 24.w,
+                              height: 24.h,
+                            ),
+                            SizedBox(width: 16.w),
+                            Text(
+                              "Sign up with Google",
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

@@ -8,4 +8,12 @@ class EventService {
     event.id = doc.id;
     await doc.set(event.toMap());
   }
+
+  Future<void> updateEvent(EventModel event) async {
+    var doc = await db.collection("event").doc(event.id).update(event.toMap());
+  }
+
+  Future<void> deleteEvent(String eventId) {
+    return db.collection('event').doc(eventId).delete();
+  }
 }

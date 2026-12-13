@@ -1,3 +1,4 @@
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:evently_project/modules/auth/screens/login_screen.dart';
 import 'package:evently_project/modules/event/screens/add_event_screen.dart';
 import 'package:evently_project/modules/layout/screens/fav_screen.dart';
@@ -20,9 +21,11 @@ class _LayoutScreenState extends State<LayoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
     var theme = Theme.of(context);
     return Scaffold(
       floatingActionButton: FloatingActionButton(
+        tooltip: localizations.addEventScreenTitle,
         backgroundColor: theme.primaryColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(360),
@@ -55,21 +58,21 @@ class _LayoutScreenState extends State<LayoutScreen> {
               AssetImage("assets/icons/bttm_nav_home_icn.png"),
               size: 26,
             ),
-            label: "Home",
+            label: localizations.homeNavigationLabel,
           ),
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/bttm_nav_fav_icn.png"),
               size: 26,
             ),
-            label: "Favorite",
+            label: localizations.favoritesNavigationLabel,
           ),
           BottomNavigationBarItem(
             icon: ImageIcon(
               AssetImage("assets/icons/bttm_nav_profile_icn.png"),
               size: 26,
             ),
-            label: "profile",
+            label: localizations.profileNavigationLabel,
           ),
         ],
       ),

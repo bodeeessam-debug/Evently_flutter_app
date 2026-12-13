@@ -1,3 +1,4 @@
+import 'package:evently_project/l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,17 @@ class AppCategory {
 
   AppCategory({required this.id,required this.name,required this.image,required this.icon});
 
+  String localizedName(AppLocalizations localizations) {
+    return switch (id) {
+      'sport' => localizations.eventCategorySport,
+      'birthday' => localizations.eventCategoryBirthday,
+      'meeting' => localizations.eventCategoryMeeting,
+      'book_club' => localizations.eventCategoryBookClub,
+      'exhibition' => localizations.eventCategoryExhibition,
+      _ => name,
+    };
+  }
+
 
 }
 
@@ -19,5 +31,5 @@ List<AppCategory> categories=[
   AppCategory(id: "book_club", name: "Book Club", image:"assets/categories/Book_Club.png" , icon: Icons.book),
   AppCategory(id: "exhibition", name: "Exhibition", image:"assets/categories/Exhibition.png" , icon: Icons.add_chart),
 
-  
+
 ];
